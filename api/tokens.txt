@@ -1,0 +1,61 @@
+ curl -X POST http://localhost:8000/api/token/   -H "Content-Type: application/json"   -d '{"username": "khallypha", "password": "khallypha"}'
+{"refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc2MTIzODM1NCwiaWF0IjoxNzYxMTUxOTU0LCJqdGkiOiJkNTkxOTIxNWNiNWI0MzQ4OGRhMGI2YWRmZTQ5NTczNiIsInVzZXJfaWQiOiIxIn0.LZ2nACz_pzGsnNxramx7WNVGrK7nvEKjsGUlwzaQgOc","access":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYxMTU1NTU0LCJpYXQiOjE3NjExNTE5NTQsImp0aSI6IjI5MmNhNDM5YmNlNTRlMTE5YzQwMGQ0ZmIzODMzZWVjIiwidXNlcl9pZCI6IjEifQ.q2QQjRVdgE0NCemlyW-DA8pvEhxu0JYYkJkeVgRCbVE"}
+
+
+# Store your access token
+ACCESS_TOKEN="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYxMTU1NTU0LCJpYXQiOjE3NjExNTE5NTQsImp0aSI6IjI5MmNhNDM5YmNlNTRlMTE5YzQwMGQ0ZmIzODMzZWVjIiwidXNlcl9pZCI6IjEifQ.q2QQjRVdgE0NCemlyW-DA8pvEhxu0JYYkJkeVgRCbVE"
+"access":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYxMjQxMzMxLCJpYXQiOjE3NjEyMzc3MzEsImp0aSI6IjQ4MmYzOTc0MTRjMjRkZDg5NGZhYmU4YWQ3NzA0NzQ4IiwidXNlcl9pZCI6IjEifQ.NRrOk54e40UDFNs_uKZIRNVhV4AOFJ4lrZWQbUkkX68"
+
+echo "🚀 Testing Django REST API with JWT Authentication"
+echo "=================================================="
+
+# Test 1: User Profile API
+echo ""
+echo "1. Testing User Profile API..."
+curl -X GET http://localhost:8000/api/profile/ \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Content-Type: application/json"
+
+# Test 2: Forms List API
+echo ""
+echo ""
+echo "2. Testing Forms List API..."
+curl -X GET http://localhost:8000/api/forms/ \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Content-Type: application/json"
+
+# Test 3: Form Submissions API (use your form ID)
+echo ""
+echo ""
+echo "3. Testing Form Submissions API..."
+curl -X GET http://localhost:8000/api/forms/15848274/submissions/ \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Content-Type: application/json"
+
+# Test 4: Cache Management API - Clear Cache
+echo ""
+echo ""
+echo "4. Testing Cache Management API - Clearing Cache..."
+curl -X POST http://localhost:8000/api/cache/management/ \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"action": "clear_all"}'
+
+# Test 5: Test Cache Behavior (make two requests to see cache in action)
+echo ""
+echo ""
+echo "5. Testing Cache Behavior..."
+echo "First request (should be from API):"
+curl -X GET http://localhost:8000/api/forms/15848274/submissions/ \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Content-Type: application/json" | grep -o '"source":"[^"]*"'
+
+echo ""
+echo "Second request (should be from cache):"
+curl -X GET http://localhost:8000/api/forms/15848274/submissions/ \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Content-Type: application/json" | grep -o '"source":"[^"]*"'
+
+echo ""
+echo "=================================================="
+echo "🎉 API Testing Complete!"
