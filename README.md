@@ -26,3 +26,6 @@ The image above shows the first request. The request comes from the API.
 <img width="1365" height="767" alt="second ping(cached)" src="https://github.com/user-attachments/assets/656c69bf-5e42-4331-a6c4-bd9babb893a2" />
 
 The image above shows the second request which is cached.
+
+The code below is the Cache-busting implementation
+STATICFILES_STORAGE = "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"
