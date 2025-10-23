@@ -12,7 +12,7 @@ class HomePageView(View):
 
 
 class OnadataFormView(View):
-    """Display Onadata form submissions using templates."""
+    #Display Onadata form submissions using templates.
 
     def get(self, request, form_id):
         try:
@@ -134,7 +134,7 @@ class OnadataFormView(View):
 
 
 class OnadataFormJSONView(View):
-    """Return raw JSON data from Onadata API."""
+   #Return raw JSON data from Onadata API.
     def get(self, request, form_id):
         try:
             api_url = f"https://api.ona.io/api/v1/data/{form_id}"
@@ -153,7 +153,7 @@ class OnadataFormJSONView(View):
 
 
 class DiscoverFormsView(View):
-    """Discover public forms available on Onadata."""
+    #Discover public forms available on Onadata.
     def get(self, request):
         try:
             api_url = "https://api.ona.io/api/v1/forms"
