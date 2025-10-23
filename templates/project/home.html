@@ -1,0 +1,57 @@
+{% extends "project/base.html" %}
+
+{% block title %}Onadata Form Viewer - Home{% endblock %}
+
+{% block content %}
+<h1>🔍 Onadata Form Data Viewer</h1>
+<p>Enter a Form ID to view its submissions data from Onadata API</p>
+
+<div style="background: #e7f3ff; padding: 30px; border-radius: 8px; margin: 30px 0;">
+    <h3>🧪 Test a Form ID</h3>
+    <form action="." method="get" onsubmit="window.location.href='/form/' + document.getElementById('form_id').value + '/'; return false;">
+        <label for="form_id"><strong>Form ID:</strong></label><br>
+        <input type="text" id="form_id" name="form_id" placeholder="e.g., 15848274" required 
+               style="padding: 12px; border: 2px solid #007cba; border-radius: 5px; font-size: 16px; width: 200px; margin-top: 10px;">
+        <button type="submit" style="background: #007cba; color: white; border: none; padding: 12px 24px; border-radius: 5px; cursor: pointer; font-size: 16px; margin-left: 10px;">
+            View Form Data
+        </button>
+    </form>
+</div>
+
+<div style="background: #f8f9fa; padding: 20px; border-radius: 5px; margin: 20px 0;">
+    <h3>💡 Example Form IDs to Try:</h3>
+    <p>
+        <a href="/form/15848274/"><code>15848274</code></a> |
+        <a href="/form/15848275/"><code>15848275</code></a> |
+        <a href="/form/204599/"><code>204599</code></a> |
+        <a href="/form/12345/"><code>12345</code></a>
+    </p>
+    <p><em>Note: Use the form IDs you discovered from the API</em></p>
+</div>
+
+<div>
+    <h3>🔍 Discover Forms</h3>
+    <p>Try to discover available forms from the Onadata API:</p>
+    <a href="/discover-forms/">
+        <button style="background: #667eea; color: white; border: none; padding: 12px 24px; border-radius: 5px; cursor: pointer; font-size: 16px;">
+            Discover Available Forms
+        </button>
+    </a>
+</div>
+
+<div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd;">
+    <h3>📚 How to Find Real Form IDs</h3>
+    <ol>
+        <li><strong>Access your Onadata instance</strong> directly through its web interface</li>
+        <li><strong>Look at form URLs</strong> - they typically contain the form ID</li>
+        <li><strong>Check API documentation</strong> for your specific Onadata instance</li>
+        <li><strong>Contact your Onadata administrator</strong> for valid form IDs</li>
+    </ol>
+</div>
+
+<script>
+    function testFormId(formId) {
+        window.location.href = '/form/' + formId + '/';
+    }
+</script>
+{% endblock %}

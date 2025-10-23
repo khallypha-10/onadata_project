@@ -1,0 +1,15 @@
+{% extends "project/base.html" %}
+
+{% block title %}Error - Form {{ form_id }}{% endblock %}
+
+{% block content %}
+<h1>❌ Error</h1>
+<div class="error">
+    <p><strong>Form ID:</strong> {{ form_id }}</p>
+    <p><strong>Error:</strong> {{ error_message }}</p>
+    {% if suggestion %}
+    <p><strong>Suggestion:</strong> {{ suggestion }}</p>
+    {% endif %}
+</div>
+<p><a href="/">← Back to Home</a></p>
+{% endblock %}

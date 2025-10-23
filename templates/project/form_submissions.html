@@ -1,0 +1,91 @@
+{% extends "project/base.html" %}
+
+{% block title %}Form {{ form_id }} Submissions{% endblock %}
+
+{% block extra_nav %}
+<a href="/form/{{ form_id }}/json/">View Raw JSON</a>
+{% endblock %}
+
+{% block header %}
+<div class="header">
+    <h1>📋 Form Submissions</h1>
+    <p>Form ID: <strong>{{ form_id }}</strong> • {{ submissions_count }} submissions found</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+    <div class="stat-card" style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center;">
+        <div class="stat-number" style="font-size: 24px; font-weight: bold; color: #667eea;">{{ submissions_count }}</div>
+        <div>Total Submissions</div>
+    </div>
+    <div class="stat-card" style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center;">
+        <div class="stat-number" style="font-size: 24px; font-weight: bold; color: #667eea;">{{ unique_devices }}</div>
+        <div>Unique Devices</div>
+    </div>
+    <div class="stat-card" style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center;">
+        <div class="stat-number" style="font-size: 24px; font-weight: bold; color: #667eea;">{{ date_range }}</div>
+        <div>Date Range</div>
+    </div>
+    <div class="stat-card" style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center;">
+        <div class="stat-number" style="font-size: 16px; font-weight: bold; color: #667eea;">{{ form_name }}</div>
+        <div>Form Name</div>
+    </div>
+</div>
+
+<h3>📊 Submission Data</h3>
+<div class="table-container" style="overflow-x: auto; margin: 20px 0;">
+    <table style="width: 100%; border-collapse: collapse; background: white;">
+        <thead>
+            <tr>
+                <th style="background: #f8f9fa; padding: 12px 15px; text-align: left; font-weight: 600; border-bottom: 2px solid #dee2e6; position: sticky; top: 0;">ID</th>
+                <th style="background: #f8f9fa; padding: 12px 15px; text-align: left; font-weight: 600; border-bottom: 2px solid #dee2e6; position: sticky; top: 0;">Submission Time</th>
+                <th style="background: #f8f9fa; padding: 12px 15px; text-align: left; font-weight: 600; border-bottom: 2px solid #dee2e6; position: sticky; top: 0;">Device ID</th>
+                <th style="background: #f8f9fa; padding: 12px 15px; text-align: left; font-weight: 600; border-bottom: 2px solid #dee2e6; position: sticky; top: 0;">Status</th>
+                <th style="background: #f8f9fa; padding: 12px 15px; text-align: left; font-weight: 600; border-bottom: 2px solid #dee2e6; position: sticky; top: 0;">Main Data</th>
+                <th style="background: #f8f9fa; padding: 12px 15px; text-align: left; font-weight: 600; border-bottom: 2px solid #dee2e6; position: sticky; top: 0;">Duration</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for submission in submissions %}
+            <tr style="{% if forloop.counter|divisibleby:2 %}background: #f8f9fa;{% endif %}">
+                <td style="padding: 10px 15px; border-bottom: 1px solid #dee2e6; vertical-align: top;"><strong>{{ submission.id }}</strong></td>
+                <td style="padding: 10px 15px; border-bottom: 1px solid #dee2e6; vertical-align: top;">{{ submission.submission_time }}</td>
+                <td style="padding: 10px 15px; border-bottom: 1px solid #dee2e6; vertical-align: top;"><code>{{ submission.device_id }}</code></td>
+                <td style="padding: 10px 15px; border-bottom: 1px solid #dee2e6; vertical-align: top;"><span class="badge">{{ submission.status }}</span></td>
+                <td style="padding: 10px 15px; border-bottom: 1px solid #dee2e6; vertical-align: top;">{{ submission.main_data }}</td>
+                <td style="padding: 10px 15px; border-bottom: 1px solid #dee2e6; vertical-align: top;">{{ submission.duration }}s</td>
+            </tr>
+            {% endfor %}
+            
+            {% if has_more %}
+            <tr>
+                <td colspan="6" style="text-align: center; background: #fff3cd; padding: 15px;">
+                    <strong>Showing {{ submissions|length }} out of {{ submissions_count }} submissions</strong>
+                </td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% if sample_submission %}
+<h3>🔍 Sample Submission Details</h3>
+<div class="submission-details" style="background: #e7f3ff; padding: 15px; margin: 10px 0; border-radius: 5px; border-left: 4px solid #667eea;">
+    <h4>First Submission (ID: {{ sample_submission.id }})</h4>
+    <div class="json-view" style="background: #2d3748; color: #e2e8f0; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 12px;">
+        <pre>{{ sample_submission.json_data }}</pre>
+    </div>
+</div>
+{% endif %}
+
+<div style="margin: 20px 0; padding: 15px; background: #d4edda; border-radius: 5px;">
+    <h4>💡 Data Analysis</h4>
+    <p>This form appears to be a <strong>{{ form_type }}</strong> with:</p>
+    <ul>
+        {% for feature in form_features %}
+        <li>{{ feature }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

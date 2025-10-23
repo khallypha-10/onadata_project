@@ -1,0 +1,41 @@
+{% extends "project/base.html" %}
+
+{% block title %}Discover Forms{% endblock %}
+
+{% block header %}
+<div class="header">
+  <h1>🌍 Public Forms on Onadata</h1>
+  <p>Found <strong>{{ forms_count }}</strong> available forms.</p>
+</div>
+{% endblock %}
+
+{% block content %}
+{% if forms_count > 0 %}
+<div class="table-container" style="overflow-x:auto; margin-top: 20px;">
+  <table style="width:100%; border-collapse:collapse; background:white;">
+    <thead>
+      <tr>
+        <th style="padding:10px; border-bottom:2px solid #dee2e6;">Form ID</th>
+        <th style="padding:10px; border-bottom:2px solid #dee2e6;">Form Name</th>
+        <th style="padding:10px; border-bottom:2px solid #dee2e6;">Owner</th>
+        <th style="padding:10px; border-bottom:2px solid #dee2e6;">View</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for form in forms %}
+      <tr style="{% if forloop.counter|divisibleby:2 %}background:#f8f9fa;{% endif %}">
+        <td style="padding:10px;">{{ form.formid }}</td>
+        <td style="padding:10px;">{{ form.title }}</td>
+        <td style="padding:10px;">{{ form.owner }}</td>
+        <td style="padding:10px;">
+          <a href="/form/{{ form.formid }}/" style="color:#007bff; text-decoration:none;">View Submissions →</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p style="margin-top:20px;">No public forms found at this time. Please try again later.</p>
+{% endif %}
+{% endblock %}

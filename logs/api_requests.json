@@ -1,0 +1,43 @@
+INFO 2025-10-22 19:49:52,633 middleware 24456 16592 User: anonymous - Path: /api/token/ - Method: POST - Status: 400 - Duration: 0.0076s
+INFO 2025-10-22 19:50:47,648 middleware 24456 23072 User: anonymous - Path: /api/token/ - Method: POST - Status: 401 - Duration: 0.5294s
+INFO 2025-10-22 19:52:34,803 middleware 24964 9912 User: anonymous - Path: /api/token/ - Method: POST - Status: 200 - Duration: 0.5798s
+INFO 2025-10-22 19:54:48,062 middleware 24964 21284 User: anonymous - Path: /api/profile/ - Method: GET - Status: 401 - Duration: 0.001s
+INFO 2025-10-22 19:55:19,100 middleware 24964 24888 User: anonymous - Path: /api/profile/ - Method: GET - Status: 401 - Duration: 0.0s
+INFO 2025-10-22 19:56:13,790 views 24964 17480 API Call - User: khallypha - Form: user_profile - Cache: MISS - Time: 0.001s
+INFO 2025-10-22 19:56:13,795 middleware 24964 17480 User: khallypha - Path: /api/profile/ - Method: GET - Status: 200 - Duration: 0.0089s
+INFO 2025-10-22 19:56:49,174 views 24964 25420 API Call - User: khallypha - Form: forms_list - Cache: MISS - Time: 7.435s
+INFO 2025-10-22 19:56:49,185 middleware 24964 25420 User: khallypha - Path: /api/forms/ - Method: GET - Status: 502 - Duration: 7.4484s
+INFO 2025-10-22 19:57:32,520 views 24964 1848 API Call - User: khallypha - Form: 15848274 - Cache: MISS - Time: 1.697s
+INFO 2025-10-22 19:57:32,546 middleware 24964 1848 User: khallypha - Path: /api/forms/15848274/submissions/ - Method: GET - Status: 404 - Duration: 1.7248s
+INFO 2025-10-22 19:57:52,166 views 24964 13156 API Call - User: khallypha - Form: 15848274 - Cache: MISS - Time: 1.672s
+INFO 2025-10-22 19:57:52,172 middleware 24964 13156 User: khallypha - Path: /api/forms/15848274/submissions/ - Method: GET - Status: 404 - Duration: 1.6833s
+INFO 2025-10-22 19:59:16,162 views 24964 22032 API Call - User: khallypha - Form: 15848274 - Cache: MISS - Time: 0.878s
+INFO 2025-10-22 19:59:16,172 middleware 24964 22032 User: khallypha - Path: /api/forms/15848274/submissions/ - Method: GET - Status: 404 - Duration: 0.8917s
+INFO 2025-10-22 20:00:29,403 views 24964 10808 API Call - User: khallypha - Form: 204599 - Cache: MISS - Time: 3.559s
+INFO 2025-10-22 20:00:29,413 middleware 24964 10808 User: khallypha - Path: /api/forms/204599/submissions/ - Method: GET - Status: 200 - Duration: 3.5736s
+INFO 2025-10-22 20:00:40,526 views 24964 17912 API Call - User: khallypha - Form: 204599 - Cache: HIT - Time: 0.002s
+INFO 2025-10-22 20:00:40,535 middleware 24964 17912 User: khallypha - Path: /api/forms/204599/submissions/ - Method: GET - Status: 200 - Duration: 0.0137s
+INFO 2025-10-22 20:01:13,930 views 24964 24384 API Call - User: khallypha - Form: 204599 - Cache: HIT - Time: 0.002s
+INFO 2025-10-22 20:01:13,940 middleware 24964 24384 User: khallypha - Path: /api/forms/204599/submissions/ - Method: GET - Status: 200 - Duration: 0.0141s
+INFO 2025-10-22 20:01:20,025 views 24964 11540 API Call - User: khallypha - Form: 204599 - Cache: HIT - Time: 0.003s
+INFO 2025-10-22 20:01:20,037 middleware 24964 11540 User: khallypha - Path: /api/forms/204599/submissions/ - Method: GET - Status: 200 - Duration: 0.0188s
+INFO 2025-10-22 20:04:44,101 views 23768 22860 API Call - User: khallypha - Form: 204599 - Cache: HIT - Time: 0.005s
+INFO 2025-10-22 20:04:44,114 middleware 23768 22860 User: khallypha - Path: /api/forms/204599/submissions/ - Method: GET - Status: 200 - Duration: 0.0322s
+INFO 2025-10-23 19:41:36,389 middleware 22396 172 anonymous | GET /api/profile/ | 401 | 0.0164s
+INFO 2025-10-23 19:41:51,967 middleware 22396 2112 anonymous | POST /api/token/ | 200 | 0.5697s
+INFO 2025-10-23 19:42:11,303 middleware 22396 10876 anonymous | POST /api/token/ | 200 | 0.6401s
+INFO 2025-10-23 19:43:25,675 middleware 22396 7916 anonymous | POST /api/token/ | 200 | 0.563s
+INFO 2025-10-23 19:43:34,132 views 22396 21876 API Call - khallypha | Form: user_profile | Cache: MISS | 0.000s
+INFO 2025-10-23 19:43:34,191 middleware 22396 21876 khallypha | GET /api/profile/ | 200 | 0.0616s
+INFO 2025-10-23 19:45:16,927 views 22396 15820 API Call - khallypha | Form: forms_list | Cache: MISS | 11.033s
+INFO 2025-10-23 19:45:17,167 middleware 22396 15820 khallypha | GET /api/forms/ | 500 | 11.2744s
+INFO 2025-10-23 19:46:20,044 views 22396 19472 API Call - khallypha | Form: 204599 | Cache: MISS | 2.086s
+INFO 2025-10-23 19:46:20,055 middleware 22396 19472 khallypha | GET /api/forms/204599/submissions/ | 200 | 2.1051s
+INFO 2025-10-23 19:47:35,648 views 22396 4236 API Call - khallypha | Form: 204599 | Cache: HIT | 0.001s
+INFO 2025-10-23 19:47:35,656 middleware 22396 4236 khallypha | GET /api/forms/204599/submissions/ | 200 | 0.0129s
+INFO 2025-10-23 19:50:32,526 views 15444 10884 API Call - khallypha | Form: 204599 | Cache: MISS | 1.666s
+INFO 2025-10-23 19:50:32,592 middleware 15444 10884 khallypha | GET /api/forms/204599/submissions/ | 200 | 1.7544s
+INFO 2025-10-23 19:50:40,540 views 15444 23496 API Call - khallypha | Form: 204599 | Cache: HIT | 0.001s
+INFO 2025-10-23 19:50:40,548 middleware 15444 23496 khallypha | GET /api/forms/204599/submissions/ | 200 | 0.011s
+INFO 2025-10-23 19:52:35,184 views 2120 2944 API Call - khallypha | Form: 204599 | Cache: HIT | 0.003s
+INFO 2025-10-23 19:52:35,199 middleware 2120 2944 khallypha | GET /api/forms/204599/submissions/ | 200 | 0.0377s
